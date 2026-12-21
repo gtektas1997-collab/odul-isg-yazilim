@@ -1,4 +1,4 @@
-# İSG360 • 0.1.0
+# Ödül İSG Yazılım • 0.1.0
 Tarayıcıda çalışan, tek kullanıcılı Türkçe İSG kayıt prototipi. ZIP dosyasını tamamen çıkarın ve index.html dosyasını Safari’de açın. jszip.min.js aynı klasörde kalmalıdır. Sunucu gerekmez.
 
 ## İlk deneme

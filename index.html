@@ -1,9 +1,9 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İSG360 · İş güvenliği</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ödül İSG Yazılım · İş güvenliği</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#16314a;font:15px system-ui}header{background:#102d46;color:white;padding:23px 5%;display:flex;align-items:center;gap:20px}b{font-size:25px}b span{color:#6be3ce}main{max-width:1250px;margin:auto;padding:28px 4%}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #cbd7df;border-radius:8px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:550}button:hover{border-color:#008479}button.active,.primary{background:#006e66;color:white;border-color:#006e66}nav,.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:18px 0}section,article{background:white;padding:20px;border:1px solid #dae3ea;border-radius:13px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}article strong{display:block;font-size:29px;margin-top:7px}article:last-child{color:#a33f21}label{display:grid;gap:6px;font-weight:550}textarea{min-height:80px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #dde6ea;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:98px}th{background:#edf4f6}small,p{color:#486177;line-height:1.55}h1{font-size:26px}dialog{width:740px;border:0;border-radius:14px;color:inherit;padding:25px}dialog::backdrop{background:#09213790}.late{color:#ad3818;font-weight:bold}#print{display:none}#search{flex:1}#list{min-width:740px}footer{margin-top:26px}output{font-weight:bold}
 @media print{body{background:white}header,main,dialog{display:none!important}#print{display:block}td,th{min-width:0;font-size:10pt;padding:6px}tr{break-inside:avoid}@page{size:A4 landscape;margin:12mm}}
 </style>
-<header><b>İSG<span>360</span></b> İş güvenliği kayıtları</header><main>
+<header><b>Ödül <span>İSG Yazılım</span></b> İş güvenliği kayıtları</header><main>
 <div class="grid" id="stats"></div>
 <nav id="tabs"></nav><h1 id="title"></h1><p id="hint"></p>
 <div class="bar"><input id="search" placeholder="Firma veya kayıt ara" aria-label="Ara"><button id="late">Gecikenler</button><button class="primary" id="add">＋ Kayıt ekle</button></div>
@@ -54,9 +54,9 @@ let r={t:mode,id:editing||crypto.randomUUID(),v};if(commit(editing?rows.map(x=>x
 function dof(v){return {Firma:v.Firma,Eksiklik:v.Tehlike,Açıklama:v.Bölüm+' — '+v['Risk etkisi']+' (puan '+rating(v)+')',Öneri:v.Önlem,Mevzuat:v.Mevzuat,Sorumlu:v.Sorumlu,Termin:v.Termin}}
 $('list').onclick=e=>{let d=e.target.dataset;if(d.edit!=null)edit(visible[d.edit]);if(d.del!=null&&confirm('Bu kayıt silinsin mi?'))commit(rows.filter(r=>r!==visible[d.del]));if(d.dof!=null){let s=dof(visible[d.dof].v);tab(1);edit(null,s)}};
 function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-$('backup').onclick=()=>download('ISG360-'+today()+'.json',new Blob([JSON.stringify(rows)],{type:'application/json'}));
+$('backup').onclick=()=>download('Odul-ISG-Yazilim-'+today()+'.json',new Blob([JSON.stringify(rows)],{type:'application/json'}));
 $('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a)||!a.every(valid))throw Error();let ids=new Set(rows.map(r=>r.id)),newRows=a.filter(r=>!ids.has(r.id)&&ids.add(r.id));if(confirm(newRows.length+' yeni kayıt eklensin mi? Aynı kimlikli kayıtlar korunur.'))commit(rows.concat(newRows))}catch{alert('Geçersiz yedek')}e.target.value=''};
-$('pdf').onclick=()=>{$('print').innerHTML='<h2>İSG360 · '+types[mode]+'</h2>'+table(data(),false);window.print()};
+$('pdf').onclick=()=>{$('print').innerHTML='<h2>Ödül İSG Yazılım · '+types[mode]+'</h2>'+table(data(),false);window.print()};
 async function office(word,d,title){
 let z=new JSZip(),root='http://schemas.openxmlformats.org/',rel=root+'officeDocument/2006/relationships',path=word?'word/document.xml':'xl/workbook.xml';
 let put=(p,x)=>z.file(p,'<?xml version="1.0" encoding="UTF-8"?>'+x);
@@ -65,13 +65,13 @@ put('_rels/.rels',link('officeDocument',path));
 put('[Content_Types].xml','<Types xmlns="'+root+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/'+path+'" ContentType="application/vnd.openxmlformats-officedocument.'+(word?'wordprocessingml.document':'spreadsheetml.sheet')+'.main+xml"/>'+(word?'':'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')+'</Types>');
 if(word){
 let para=(s,b=false)=>'<w:p><w:r>'+(b?'<w:rPr><w:b/><w:color w:val="006E66"/></w:rPr>':'')+'<w:t xml:space="preserve">'+esc(s).replaceAll('\n','</w:t><w:br/><w:t>')+'</w:t></w:r></w:p>';
-put(path,'<w:document xmlns:w="'+root+'wordprocessingml/2006/main"><w:body>'+d.slice(1).map((r,i)=>(i?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')+para('İSG360 • '+title+' / '+(i+1),true)+r.map((s,j)=>para(d[0][j],true)+para(s||'—')).join('')+para('İmza  ____________________')).join('')+'</w:body></w:document>')
+put(path,'<w:document xmlns:w="'+root+'wordprocessingml/2006/main"><w:body>'+d.slice(1).map((r,i)=>(i?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')+para('Ödül İSG Yazılım • '+title+' / '+(i+1),true)+r.map((s,j)=>para(d[0][j],true)+para(s||'—')).join('')+para('İmza  ____________________')).join('')+'</w:body></w:document>')
 }else{
 let ns=root+'spreadsheetml/2006/main';
-put(path,'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="İSG360" sheetId="1" r:id="rId1"/></sheets></workbook>');
+put(path,'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Ödül İSG Yazılım" sheetId="1" r:id="rId1"/></sheets></workbook>');
 put('xl/_rels/workbook.xml.rels',link('worksheet','worksheets/sheet1.xml'));
 put('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><cols><col min="1" max="'+d[0].length+'" width="24" customWidth="1"/></cols><sheetData>'+d.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((s,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" '+(typeof s==='number'?'t="n"><v>'+s+'</v>':'t="inlineStr"><is><t>'+esc(s)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>')}
 return z.generateAsync({type:'blob'})}
-for(let id of ['doc','xls'])$(id).onclick=async()=>download('ISG360-'+types[mode]+(id==='doc'?'.docx':'.xlsx'),await office(id==='doc',data(),types[mode]));
+for(let id of ['doc','xls'])$(id).onclick=async()=>download('Odul-ISG-Yazilim-'+types[mode]+(id==='doc'?'.docx':'.xlsx'),await office(id==='doc',data(),types[mode]));
 render();
 </script></html>
